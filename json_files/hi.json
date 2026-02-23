@@ -1,0 +1,184 @@
+{
+  "start": "hi_flow_start",
+  "steps": {
+    "hi_flow_start": {
+      "prompt": "आपकी पसंदीदा भाषा हिंदी है। कृपया 'हाँ' या 'नहीं' कहें",
+      "audio": "prerecorded_audios/hindi/hi_flow_start.wav",
+      "name": "sales",
+      "type": "choice",
+      "choices": {
+        "हाँ": "hindi_menu",
+        "नहीं": "language_select"
+      }
+    },
+    "language_select": {
+      "prompt": "loading lang select file",
+      "next": null
+    },
+    "hindi_menu": {
+      "prompt": "हम निम्नलिखित सेवाएँ प्रदान करते हैं। आप कह सकते हैं: 'फ़ाइबर सब्सक्राइब करें', 'बिलिंग संबंधी पूछताछ', 'भुगतान संबंधी पूछताछ', 'इंटरनेट पूछताछ', 'साइट विज़िट फॉलो-अप', या 'सामान्य पूछताछ'। मेनू को फिर से सुनने के लिए 'मेनू दोहराएँ' कहें।",
+      "name": "sales",
+      "audio": "prerecorded_audios/hindi/hindi_menu.wav",
+      "type": "choice",
+      "choices": {
+        "सब्सक्राइब ":"subscribe_fiber",
+        "फ़ाइबर":"subscribe_fiber",
+        "बिलिंग": "billing_info",
+        "भुगतान": "payment_options",
+        "इंटरनेट": "internet_inquiries",
+        "साइट_विज़िट": "site_visit_follow_up",
+        "सामान्य": "general_inquiries",
+        "एजेंट": "connect_agent",
+        "मेनू": "repeatmenu"
+      }
+    },
+    "payment_options": {
+      "prompt": "क्या आप M-Pesa का उपयोग करके भुगतान करना चाहेंगे? कृपया 'हाँ' या 'नहीं' कहें।",
+      "audio": "prerecorded_audios/hindi/payment_options.wav",
+      "type": "choice",
+      "choices": {
+        "हाँ": "mpesa",
+        "नहीं": "airtel_money"
+      }
+    },
+    "airtel_money": {
+      "prompt": "क्या आप Airtel Money का उपयोग करके भुगतान करना चाहेंगे? कृपया 'हाँ' या 'नहीं' कहें।",
+      "audio": "prerecorded_audios/hindi/airtel_money.wav",
+      "type": "choice",
+      "choices": {
+        "हाँ": "airtel",
+        "नहीं": "payment_billind_details"
+      }
+    },
+    "airtel": {
+      "prompt": "Airtel Money के लिए हमारे व्यवसाय का नाम 'Unified Reach KE' उपयोग करें, उसके बाद अपना Unified Reach फाइबर अकाउंट नंबर लिखें।",
+      "audio": "prerecorded_audios/hindi/airtel.wav",
+      "next": "payment_billind_details"
+    },
+    "mpesa": {
+      "prompt": "M-Pesa से पेमेंट करने के लिए, Paybill नंबर 5515216 और उसके बाद Unified Reach Fiber अकाउंट नंबर का इस्तेमाल करें।",
+      "audio": "prerecorded_audios/hindi/mpesa.wav",
+      "next": "payment_billind_details"
+    },
+    "payment_billind_details": {
+      "prompt": "क्या आप अपने बिलिंग विवरण देखना चाहेंगे? आप MyUnified Reach ऐप, हमारी वेबसाइट या *111# नंबर डायल करके जानकारी प्राप्त कर सकते हैं।",
+      "audio": "prerecorded_audios/hindi/payment_billing_details.wav",
+      "next": "thank_you"
+    },
+    "subscribe_fiber": {
+      "prompt": "यूनिफाइड रीच फाइबर में आपकी रुचि के लिए धन्यवाद! कृपया प्रतीक्षा करें, मैं आपको बिक्री प्रतिनिधि से जोड़ रही हूँ। ",
+      "name": "sales",
+      "action": "transfer_agent"
+    },
+    "billing_info": {
+      "prompt": "बिलिंग संबंधी प्रश्नों के लिए, कृपया अपना मोबाइल नंबर कहें।",
+      "name": "billing",
+      "action": "get_billing_info",
+      "multi_account_next": "choose_account",
+      "next": "thank_you"
+    },
+    "repeatmenu": {
+      "prompt": "अधिक सेवाओं के लिए, आप कह सकते हैं: 'फ़ाइबर सब्सक्राइब करें', 'बिलिंग पूछताछ', 'भुगतान पूछताछ', 'इंटरनेट पूछताछ', 'साइट विज़िट फॉलो-अप', 'सामान्य पूछताछ', या 'मेनू दोहराएँ'।",
+      "audio": "prerecorded_audios/hindi/repeat_menu.wav",
+      "name": "sales",
+      "type": "choice",
+      "choices": {
+        "हाँ": "repeatmenu",
+        "सदस्यता": "subscribe_fiber",
+        "बिलिंग": "billing_info",
+        "भुगतान": "payment_options",
+        "इंटरनेट": "internet_inquiries",
+        "साइट_विज़िट": "site_visit_follow_up",
+        "सामान्य": "general_inquiries",
+        "एजेंट": "connect_agent",
+        "मेनू": "repeatmenu"
+      }
+    },
+    "internet_inquiries": {
+      "prompt": "कृपया प्रतीक्षा करें, मैं आपको अगले उपलब्ध प्रतिनिधि से जोड़ रही हूँ। यह कॉल बेहतर सेवा के लिए रिकॉर्ड की जा सकती है।",
+      "audio": "prerecorded_audios/hindi/internet_inquiries.wav",
+      "name": "internet",
+      "action": "transfer_agent"
+    },
+    "general_inquiries": {
+      "prompt": "सामान्य पूछताछ का चयन करने के लिए धन्यवाद। आप पूछ सकते हैं: 'दुकान का स्थान', 'सेवा कवरेज', या 'मेनू दोहराएँ'।",
+      "audio": "prerecorded_audios/hindi/general_inquiries.wav",
+      "name": "general_inquiry",
+      "type": "choice",
+      "choices": {
+        "दुकान स्थान": "shop_location",
+        "सेवा कवरेज": "service_coverage",
+        "मेनू दोहराएँ": "repeatmenu",
+        "एजेंट": "connect_agent"
+      }
+    },
+    "shop_location": {
+      "prompt": "हमने आपके पंजीकृत मोबाइल नंबर पर हमारी दुकान का स्थान भेज दिया है। यूनिफाइड रीच फाइबर का चयन करने के लिए धन्यवाद। ",
+      "audio": "prerecorded_audios/hindi/shop_location.wav",
+      "name": "general_inquiry",
+      "action": "send_sms",
+      "message": "Shop 1 - Rehema House: Need help or ready to join Unified Reach Fibre? Walk into our shop at New Rehema House, Ground Floor, Rhapta Road. Shop 2 – Valley Arcade: Visit our shop at Valley Arcade Mall, Ground Floor, Gitanga Road. We're here to get you started!",
+      "next": "thank_you"
+    },
+    "service_coverage": {
+      "prompt": "हमने आपके पंजीकृत मोबाइल नंबर पर हमारी सेवा कवरेज विवरण भेज दी है। यूनिफाइड रीच का चयन करने के लिए धन्यवाद। ",
+      "audio": "prerecorded_audios/hindi/service_coverage.wav",
+      "name": "general_inquiry",
+      "action": "send_sms",
+      "message": "Good news! Unified Reach Fibre may be available in your area. Check coverage now at https://unifyxcess.ai and get connected to fast, reliable internet today!",
+      "next": "thank_you"
+    },
+    "site_visit_follow_up": {
+      "prompt": "कृपया प्रतीक्षा करें, मैं आपको अगले उपलब्ध प्रतिनिधि से जोड़ रही हूँ। यह कॉल बेहतर सेवा के लिए रिकॉर्ड की जा सकती है। ",
+      "audio": "prerecorded_audios/hindi/site_visit.wav",
+      "name": "site_follow_up",
+      "action": "transfer_agent"
+    },
+    "confirm_agent_transfer":{
+      "prompt":"क्या आप चाहते हैं कि मैं आपको एजेंट से जोड़ दूँ? कृपया हाँ या नहीं कहें।",
+      "type": "choice",
+      "choices": {
+          "हाँ": "connect_agent",
+          "नहीं": "thank_you"
+      }
+    },
+    "connect_agent": {
+      "prompt": "मैं आपको एक एजेंट से जोड़ रही हूँ। कृपया थोड़ी देर प्रतीक्षा करें।",
+      "audio": "prerecorded_audios/hindi/connect_agent.wav",
+      "action": "transfer_agent"
+    },
+    "thank_you": {
+      "prompt": "हमारी सेवाओं को चुनने के लिए धन्यवाद! क्या आपको और कोई सहायता चाहिए? 'हाँ' या 'नहीं' कहें।",
+      "audio": "prerecorded_audios/hindi/thank_you.wav",
+      "type": "choice",
+      "choices": {
+        "हाँ": "repeatmenu",
+        "नहीं": "thank_you_end"
+      }
+    },
+    "thank_you_end": {
+      "prompt": "हमारी सेवाओं को चुनने के लिए धन्यवाद। हम आपके साथ होने की सराहना करते हैं और आपकी दिन शुभ हो! ",
+      "audio": "prerecorded_audios/hindi/thank_you_end.wav",
+      "end": true
+    },
+    "last_retry": {
+      "prompt": "मैं खाता नंबर समझ नहीं सकी, इसलिए मैं आपको एक एजेंट से जोड़ रही हूँ |",
+      "action": "transfer_agent"
+    },
+    "choose_account": {
+      "prompt": "For billing questions, please say your registered mobile number.",
+      "type": "input",
+      "name": "billing",
+      "action": "choose_account",
+      "next": "thank_you",
+      "next_account": "retry_choose_account"
+    },
+    "retry_choose_account": {
+      "prompt": "Sorry, I didn't catch that. Please say the last four digits again.",
+      "name": "billing",
+      "type": "action",
+      "action": "choose_account",
+      "next_account": "retry_choose_account"
+    }
+  }
+}

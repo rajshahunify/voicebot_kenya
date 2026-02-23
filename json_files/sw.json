@@ -1,0 +1,194 @@
+{
+  "start": "sw_flow_start",
+  "steps": {
+    "sw_flow_start": {
+      "prompt": "Lugha unayopendelea ni kiswahili. Sema 'ndiyo' au 'hapana'",
+      "audio": "prerecorded_audios/swahili1/sw_flow_start.wav",
+      "name": "sales",
+      "type": "choice",
+      "choices": {
+        "ndiyo": "swahili_menu",
+        "ndio": "swahili_menu",
+        "nadiyo": "swahili_menu",
+        "hapana": "language_select"
+      }
+    },
+    "language_select": {
+      "prompt": "loading lang select file",
+      "next": null
+    },
+    "swahili_menu": {
+      "prompt": "Tunatoa huduma zifuatazo. Unaweza kusema: 'Jiunge na Fiber,' 'Maswali ya bili', 'Maswali ya malipo,' 'Maswali ya intaneti,' 'Ufuatiliaji wa ziara ya tovuti,' au 'Maswali ya jumla.' Ili kusikia menyu tena, sema 'Rudia menyu'.",
+      "audio": "prerecorded_audios/swahili1/swahili_menu.wav",
+      "name": "sales",
+      "type": "choice",
+      "choices": {
+        "jiunge": "subscribe_fiber",
+        "bili": "billing_info",
+        "malipo": "payment_options",
+        "interneti": "internet_inquiries",
+        "ziara_tovuti": "site_visit_follow_up",
+        "jumla": "general_inquiries",
+        "wakala": "connect_agent",
+        "rudia menyu": "repeatmenu"
+      }
+    },
+    "payment_options": {
+      "prompt": "Je, ungependa kulipa kwa kutumia M-Pesa? Tafadhali sema 'Ndio' au 'Hapana'.",
+      "type": "choice",
+      "audio": "prerecorded_audios/swahili1/payment_options.wav",
+      "choices": {
+        "nadiyo": "mpesa",
+        "ndio": "mpesa",
+        "ndiyo": "mpesa",
+        "hapana": "airtel_money"
+      }
+    },
+    "airtel_money": {
+      "prompt": "Je, ungependa kulipa kwa kutumia Airtel Money? Tafadhali sema 'Ndio' au 'Hapana'.",
+      "audio": "prerecorded_audios/swahili1/airtel_money.wav",
+      "type": "choice",
+      "choices": {
+        "nadiyo": "airtel",
+        "ndio": "airtel",
+        "ndiyo": "airtel",
+        "hapana": "payment_billind_details"
+      }
+    },
+    "airtel": {
+      "prompt": "Kwa Airtel Money, tumia jina la biashara yetu 'Unified Reach KE,' ikifuatiwa na nambari yako ya akaunti ya Unified Reach Fiber.",
+      "audio": "prerecorded_audios/swahili1/airtel.wav",
+      "next": "payment_billind_details"
+    },
+    "mpesa": {
+      "prompt": "Ili kulipa kwa M-Pesa, tumia nambari ya malipo 5515216, ikifuatiwa na nambari ya akaunti ya Unified Reach Fiber.",
+      "audio": "prerecorded_audios/swahili1/mpesa.wav",
+      "next": "payment_billind_details"
+    },
+    "payment_billind_details": {
+      "prompt": "Je, ungependa kuangalia maelezo ya bili yako? Unaweza kutumia programu ya MyUnified Reach, tembelea tovuti yetu, au piga *111#.",
+      "audio": "prerecorded_audios/swahili1/payment_billind_details.wav",
+      "next": "thank_you"
+    },
+    "subscribe_fiber": {
+      "prompt": "Asante kwa nia yako ya Unified Reach Fiber! Tafadhali subiri wakati ninakuunganisha na mwakilishi wa mauzo.",
+      "audio": "prerecorded_audios/swahili1/subscribe_fiber.wav",
+      "name": "sales",
+      "action": "transfer_agent"
+    },
+    "billing_info": {
+      "prompt": "Kwa maswali ya bili, tafadhali sema namba yako ya akaunti.",
+      "name": "billing",
+      "type": "input",
+      "action": "get_billing_info",
+      "multi_account_next": "choose_account",
+      "next": "thank_you"
+    },
+    "repeatmenu": {
+      "prompt": "Kwa huduma zaidi, unaweza kusema: 'Jiunge na Fiber,' 'Maswali ya bili', 'Maswali ya malipo', 'Maswali ya intaneti,' 'Ufuatiliaji wa ziara ya tovuti,' 'Maswali ya jumla,' au 'Rudia menyu'.",
+      "audio": "prerecorded_audios/swahili1/repeatmenu.wav",
+      "name": "sales",
+      "type": "choice",
+      "choices": {
+        "ndiyo":"repeatmenu",
+        "nadiyo":"repeatmenu",
+        "jiunge": "subscribe_fiber",
+        "bili": "billing_info",
+        "malipo": "payment_options",
+        "intaneti": "internet_inquiries",
+        "ziara_tovuti": "site_visit_follow_up",
+        "jumla": "general_inquiries",
+        "wakala": "connect_agent",
+        "rudia menyu": "repeatmenu"
+      }
+    },
+    "internet_inquiries": {
+      "prompt": "Tafadhali subiri, ninakuunganisha na mwakilishi anayepatikana. Simu hii inaweza kurekodiwa ili kuboresha huduma zetu.",
+      "audio": "prerecorded_audios/swahili1/internet_inquiries.wav",
+      "name": "internet",
+      "action": "transfer_agent"
+    },
+    "general_inquiries": {
+      "prompt": "Asante kwa kuchagua maswali ya jumla. Unaweza kuuliza kuhusu: 'Mahali pa duka,' 'Upeo wa huduma,' au sema 'Rudia menyu'.",
+      "audio": "prerecorded_audios/swahili1/general_inquiries.wav",
+      "name": "general_inquiry",
+      "type": "choice",
+      "choices": {
+        "mahali pa duka": "shop_location",
+        "huduma": "service_coverage",
+        "rudia menyu": "repeatmenu",
+        "wakala": "connect_agent"
+      }
+    },
+    "shop_location": {
+      "prompt": "Tumetuma ujumbe mfupi kwa namba yako ya simu iliyosajiliwa ukiwa na mahali pa duka letu. Asante kwa kuchagua Unified Reach Fiber.",
+      "audio": "prerecorded_audios/swahili1/shop_location.wav",
+      "name": "general_inquiry",
+      "action": "send_sms",
+      "message": "Shop 1 - Rehema House: Need help or ready to join Unified Reach Fibre? Walk into our shop at New Rehema House, Ground Floor, Rhapta Road. Shop 2 – Valley Arcade: Visit our shop at Valley Arcade Mall, Ground Floor, Gitanga Road. We're here to get you started!",
+      "next": "thank_you"
+    },
+    "service_coverage": {
+      "prompt": "Tumetuma ujumbe mfupi kwa namba yako ya simu iliyosajiliwa ukiwa na maelezo ya upeo wa huduma zetu. Asante kwa kuchagua Unified Reach Fiber.",
+      "audio": "prerecorded_audios/swahili1/service_coverage.wav",
+      "name": "general_inquiry",
+      "action": "send_sms",
+      "message": "Good news! Unified Reach Fibre may be available in your area. Check coverage now at https://unifyxcess.ai and get connected to fast, reliable internet today!",
+      "next": "thank_you"
+    },
+    "site_visit_follow_up": {
+      "prompt": "Tafadhali subiri, ninakuunganisha na mwakilishi anayepatikana. Simu hii inaweza kurekodiwa ili kuboresha huduma zetu.",
+      "audio": "prerecorded_audios/swahili1/site_visit_follow_up.wav",
+      "name": "site_follow_up",
+      "action": "transfer_agent"
+    },
+    "confirm_agent_transfer":{
+      "prompt":"Unataka nikuunganishe na mwakilishi? Tafadhali sema ndiyo au hapana.",
+      "type": "choice",
+      "choices": {
+          "ndiyo": "connect_agent",
+          "hapana": "thank_you"
+      }
+    },
+    "connect_agent": {
+      "prompt": "Ninakunganisha na wakala sasa. Tafadhali subiri kidogo.",
+      "audio": "prerecorded_audios/swahili1/connect_agent.wav",
+      "action": "transfer_agent"
+    },
+    "thank_you": {
+      "prompt": "Asante kwa kuchagua huduma zetu! Je, unahitaji msaada zaidi? Tafadhali sema 'Ndio' au 'Hapana'.",
+      "audio": "prerecorded_audios/swahili1/thank_you.wav",
+      "type": "choice",
+      "choices": {
+        "nadiyo": "repeatmenu",
+        "ndio": "repeatmenu",
+        "ndiyo": "repeatmenu",
+        "hapana": "thank_you_end"
+      }
+    },
+    "choose_account": {
+      "prompt": "For billing questions, please say your registered mobile number.",
+      "type": "input",
+      "name": "billing",
+      "action": "choose_account",
+      "next": "thank_you",
+      "next_account": "retry_choose_account"
+    },
+    "retry_choose_account": {
+      "prompt": "Sorry, I didn't catch that. Please say the last four digits again.",
+      "name": "billing",
+      "type": "action",
+      "action": "choose_account",
+      "next_account": "retry_choose_account"
+    },
+    "last_retry": {
+      "prompt": "Sikuweza kuelewa nambari ya akaunti, kwa hivyo nakukuunganisha na wakala.",
+      "action": "transfer_agent"
+    },
+    "thank_you_end": {
+      "prompt": "Asante kwa kuchagua huduma zetu. Tunathamini kuwa nawe, na tunakutakia siku njema!",
+      "audio": "prerecorded_audios/swahili1/thank_you_end.wav",
+      "end": true
+    }
+  }
+}

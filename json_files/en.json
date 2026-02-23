@@ -1,0 +1,185 @@
+{
+  "start": "en_flow_start",
+  "steps": {
+    "en_flow_start": {
+      "prompt": "Your preferred language is english. Say 'yes' or 'no' ",
+      
+      "name": "sales",
+      "type": "choice",
+      "choices": {
+        "yes": "english_menu",
+        "no": "language_select"
+      }
+    },
+    "language_select": {
+      "prompt": "loading lang select file",
+      "next": null
+    },
+    "english_menu": {
+      "prompt": "We offer the following services. you can say 'Subscribe to Fiber' ,'Billing Inquiries', 'Payment Inquiries', 'Internet Inquiries', 'Site Visit Follow-Up', or 'General Inquiries.' Say 'Repeat Menu' to hear the options again",
+      
+      "name": "sales",
+      "type": "choice",
+      "choices": {
+        "subscribe": "subscribe_fiber",
+        "billing": "billing_info",
+        "payment": "payment_options",
+        "internet": "internet_inquiries",
+        "site_visit": "site_visit_follow_up",
+        "general": "general_inquiries",
+        "agent": "connect_agent",
+        "repeat_menu": "repeatmenu"
+      }
+    },
+    "payment_options": {
+      "prompt": "Would you like to make your payment using M-Pesa? Please say 'Yes' or 'No'.",
+      "audio": "prerecorded_audios/english/payment_options.wav",
+      "type": "choice",
+      "choices": {
+        "yes": "mpesa",
+        "no": "airtel_money"
+      }
+    },
+    "airtel_money": {
+      "prompt": "Would you like to make your payment using Airtel Money? Please say 'Yes' or 'No'.",
+      "audio": "prerecorded_audios/english/airtel_money.wav",
+      "type": "choice",
+      "choices": {
+        "yes": "airtel",
+        "no": "payment_billind_details"
+      }
+    },
+    "airtel": {
+      "prompt": "For Airtel Money, use our business name 'Unified Reach KE,' followed by your Unified Reach Fiber account number.",
+      "audio": "prerecorded_audios/english/airtel.wav",
+      "next": "payment_billind_details"
+    },
+    "mpesa": {
+      "prompt": "To pay with M-Pesa, use Paybill number 5515216, followed by Unified Reach Fiber account number.",
+      "audio": "prerecorded_audios/english/mpesa.wav",
+      "next": "payment_billind_details"
+    },
+    "payment_billind_details": {
+      "prompt": "Want to check your billing details? You can use the MyUnified Reach app, visit our website, or simply dial *111#.",
+      "audio": "prerecorded_audios/english/payment_billind_details.wav",
+      "next": "thank_you"
+    },
+    "subscribe_fiber": {
+      "prompt": "Thanks for your interest in Unified Reach Fiber! Please hold while I connect you to a sales representative.",
+      "audio": "prerecorded_audios/english/subscribe_fiber.wav",
+      "name": "sales",
+      "action": "transfer_agent"
+    },
+    "billing_info": {
+      "prompt": "For billing questions, please say your registered mobile number.",
+      "type": "input",
+      "name": "billing",
+      "action": "get_billing_info",
+      "multi_account_next": "choose_account",
+      "next": "thank_you"
+    },
+    "repeatmenu": {
+      "prompt": "For more services, you can say: 'Subscribe to Fiber,' 'Billing Inquiries', 'Payment Inquiries,' 'Internet Inquiries,' 'Site Visit Follow-Up,' 'General Inquiries,' or 'Repeat Menu.'",
+      "audio": "prerecorded_audios/english/repeatmenu.wav",
+      "type": "choice",
+      "name": "sales",
+      "choices": {
+        "yes": "repeatmenu",
+        "subscribe": "subscribe_fiber",
+        "billing": "billing_info",
+        "payment": "payment_options",
+        "internet": "internet_inquiries",
+        "site_visit": "site_visit_follow_up",
+        "general": "general_inquiries",
+        "agent": "connect_agent",
+        "repeat_menu": "repeatmenu"
+      }
+    },
+    "internet_inquiries": {
+      "prompt": "Please hold while I connect you to the next available representative. This call may be recorded to help us serve you better",
+      "audio": "prerecorded_audios/english/internet_inquiries.wav",
+      "name": "internet",
+      "action": "transfer_agent"
+    },
+    "general_inquiries": {
+      "prompt": "Thanks for choosing General Enquiries. You can ask about 'Shop Location,' 'Service Coverage,' or say 'Repeat Menu' to hear these options again.",
+      "audio": "prerecorded_audios/english/general_inquiries.wav",
+      "name": "general_inquiry",
+      "type": "choice",
+      "choices": {
+        "location": "shop_location",
+        "service_coverage": "service_coverage",
+        "repeat_menu": "repeatmenu",
+        "agent": "connect_agent"
+      }
+    },
+    "shop_location": {
+      "prompt": "We've sent you a text with our shop location on your registered mobile number. Thank you for choosing Unified Reach Fiber—we appreciate having you with us. ",
+      "audio": "prerecorded_audios/english/shop_location.wav",
+      "name": "general_inquiry",
+      "action": "send_sms",
+      "message": "Shop 1 - Rehema House: Need help or ready to join Unified Reach Fibre? Walk into our shop at New Rehema House, Ground Floor, Rhapta Road. Shop 2 – Valley Arcade: Visit our shop at Valley Arcade Mall, Ground Floor, Gitanga Road. We're here to get you started!",
+      "next": "thank_you"
+    },
+    "service_coverage": {
+      "prompt": "We've sent you a text with our service coverage details on your registered mobile number. thank you for choosing Unified Reach Fibre.",
+      "audio": "prerecorded_audios/english/service_coverage.wav",
+      "name": "general_inquiry",
+      "action": "send_sms",
+      "message": "Good news! Unified Reach Fibre may be available in your area. Check coverage now at https://unifyxcess.ai and get connected to fast, reliable internet today!",
+      "next": "thank_you"
+    },
+    "site_visit_follow_up": {
+      "prompt": "Please hold while I connect you to the next available representative. This call may be recorded to help us serve you better.",
+      "audio": "prerecorded_audios/english/site_visit_follow_up.wav",
+      "name": "site_follow_up",
+      "action": "transfer_agent"
+    },
+    "confirm_agent_transfer":{
+      "prompt":"Do you want me to connect you to an agent?. Please say yes or no.",
+      "type": "choice",
+      "choices": {
+          "yes": "connect_agent",
+          "no": "thank_you"
+      }
+    },
+    "connect_agent": {
+      "prompt": "I'm connecting you to an agent now. Please hold for just a moment.",
+      "audio": "prerecorded_audios/english/connect_agent.wav",
+      "action": "transfer_agent"
+    },
+    "thank_you": {
+      "prompt": "Thank you for choosing our services! Would you like any further assistance? Just say 'Yes' or 'No.'",
+      "audio": "prerecorded_audios/english/thank_you.wav",
+      "type": "choice",
+      "choices": {
+        "yes": "repeatmenu",
+        "no": "thank_you_end"
+      }
+    },
+    "choose_account": {
+      "prompt": "For billing questions, please say your registered mobile number.",
+      "type": "input",
+      "name": "billing",
+      "action": "choose_account",
+      "next": "thank_you",
+      "next_account": "retry_choose_account"
+    },
+    "retry_choose_account": {
+      "prompt": "Sorry, I didn't catch that. Please say the last four digits again.",
+      "name": "billing",
+      "type": "action",
+      "action": "choose_account",
+      "next_account": "retry_choose_account"
+    },
+    "last_retry": {
+      "prompt": "I coud not understand the account number so i am connecting you to agent",
+      "action": "transfer_agent"
+    },
+    "thank_you_end": {
+      "prompt": "Thank you for choosing our services. We truly appreciate you, and we hope you have a wonderful day!",
+      "audio": "prerecorded_audios/english/thank_you_end.wav",
+      "end": true
+    }
+  }
+}

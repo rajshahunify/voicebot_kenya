@@ -1,0 +1,183 @@
+{
+  "start": "ar_flow_start",
+  "steps": {
+    "ar_flow_start": {
+      "prompt": "لغتك المفضلة هي الإنجليزية. قل 'نعم' أو 'لا'",
+      "audio": "prerecorded_audios/arabic/ar_flow_start.wav",
+      "name": "sales",
+      "type": "choice",
+      "choices": {
+        "نعم": "arabic_menu",
+        "لا": "language_select"
+      }
+    },
+    "language_select": {
+      "prompt": "loading lang select file",
+      "next": null
+    },
+    "arabic_menu": {
+      "prompt": "نحن نقدّم الخدمات التالية. يمكنك أن تقول: 'الاشتراك في الفايبر'، 'استفسارات الفواتير'، 'استفسارات الدفع'، 'استفسارات الإنترنت'، 'متابعة زيارة الفني'، أو 'استفسارات عامة'. قل 'إعادة القائمة' لسماع الخيارات مرة أخرى.",
+      "audio": "prerecorded_audios/arabic/arabic_menu.wav",
+      "type": "choice",
+      "name": "sales",
+      "choices": {
+        "اشتراك": "subscribe_fiber",
+        "فاتورة": "billing_info",
+        "دفع": "payment_options",
+        "انترنت": "internet_inquiries",
+        "زيارة": "site_visit_follow_up",
+        "عام": "general_inquiries",
+        "وكيل": "connect_agent",
+        "أعد القائمة": "repeatmenu"
+      }
+    },
+    "payment_options": {
+      "prompt": "هل ترغب في الدفع باستخدام M-Pesa؟ قل 'نعم' أو 'لا'.",
+      "audio": "prerecorded_audios/arabic/payment_options.wav",
+      "type": "choice",
+      "choices": {
+        "نعم": "mpesa",
+        "لا": "airtel_money"
+      }
+    },
+    "airtel_money": {
+      "prompt": "هل ترغب في الدفع باستخدام Airtel Money؟ قل 'نعم' أو 'لا'.",
+      "audio": "prerecorded_audios/arabic/airtel_menu.wav",
+      "type": "choice",
+      "choices": {
+        "نعم": "airtel",
+        "لا": "payment_billind_details"
+      }
+    },
+    "airtel": {
+      "prompt":"بالنسبة إلى Airtel Money، استخدم اسم شركتنا Unified Reach KE، متبوعًا برقم حساب Unified Reach Fiber الخاص بك.",
+      "audio": "prerecorded_audios/arabic/airtel.wav",
+      "next": "payment_billind_details"
+    },
+    "mpesa": {
+      "prompt":"للدفع باستخدام M-Pesa، استخدم رقم Paybill 5515216، متبوعًا برقم حساب Unified Reach Fiber.",
+      "audio": "prerecorded_audios/arabic/mpesa.wav",
+      "next": "payment_billind_details"
+    },
+    "payment_billind_details": {
+      "prompt": "هل ترغب في الاطلاع على تفاصيل فاتورتك؟ يمكنك الحصول على المعلومات عبر تطبيق MyUnifiedReach، موقعنا الإلكتروني، أو بالاتصال على *111#.",
+      "audio": "prerecorded_audios/arabic/payment_billind_details.wav",
+      "next": "thank_you"
+    },
+    "subscribe_fiber": {
+      "prompt": "شكرًا لاهتمامك بخدمة Unified Reach Fiber! يرجى الانتظار بينما أقوم بتوصيلك بمندوب المبيعات.",
+      "audio": "prerecorded_audios/arabic/subscribe_fiber.wav",
+      "name": "sales",
+      "action": "transfer_agent"
+    },
+    "billing_info": {
+      "prompt": "للاستفسار عن الفاتورة، يرجى قول رقم حسابك.",
+      "type": "input",
+      "name": "billing",
+      "action": "get_billing_info",
+      "multi_account_next": "choose_account",
+      "next": "thank_you"
+    },
+    "repeatmenu": {
+      "prompt": "لخدمات إضافية، يمكنك أن تقول: 'اشترك في الألياف'، 'استفسارات الفواتير والدفع'، 'استفسارات الإنترنت'، 'متابعة زيارة الموقع'، 'استفسارات عامة'، أو 'أعد القائمة'.",
+      "audio": "prerecorded_audios/arabic/repeatmenu.wav",
+      "name": "sales",
+      "type": "choice",
+      "choices": {
+        "اشتراك": "subscribe_fiber",
+        "فاتورة": "billing_info",
+        "دفع": "payment_options",
+        "انترنت": "internet_inquiries",
+        "زيارة": "site_visit_follow_up",
+        "عام": "general_inquiries",
+        "وكيل": "connect_agent",
+        "أعد القائمة": "repeatmenu"
+      }
+    },
+    "internet_inquiries": {
+      "prompt": "يرجى الانتظار، سأوصلك بالمندوب المتاح. قد يتم تسجيل هذه المكالمة لتحسين الخدمة.",
+      "audio": "prerecorded_audios/arabic/internet_inquiries.wav",
+      "name": "internet",
+      "action": "transfer_agent"
+    },
+    "general_inquiries": {
+      "prompt": "شكرًا لاختيارك الاستفسارات العامة. يمكنك أن تسأل عن: 'موقع المتجر'، 'تغطية الخدمة'، أو 'أعد القائمة'.",
+      "audio": "prerecorded_audios/arabic/general_inquiries.wav",
+      "name": "general_inquiry",
+      "type": "choice",
+      "choices": {
+        "موقع المتجر": "shop_location",
+        "تغطية الخدمة": "service_coverage",
+        "أعد القائمة": "repeatmenu",
+        "وكيل": "connect_agent"
+      }
+    },
+    "shop_location": {
+      "prompt": "لقد أرسلنا لك رسالة نصية بموقع متجرنا على رقم هاتفك المسجل. شكرًا لاختيارك خدمة Unified Reach Fiber، ونقدر تواجدك معنا.",
+      "audio": "prerecorded_audios/arabic/shop_location.wav",
+      "name": "general_inquiry",
+      "action": "send_sms",
+      "message": "Shop 1 - Rehema House: Need help or ready to join Unified Reach Fibre? Walk into our shop at New Rehema House, Ground Floor, Rhapta Road. Shop 2 – Valley Arcade: Visit our shop at Valley Arcade Mall, Ground Floor, Gitanga Road. We're here to get you started!",
+      "next": "thank_you"
+    },
+    "service_coverage": {
+      "prompt": "لقد أرسلنا إليك رسالة نصية تحتوي على تفاصيل تغطية الخدمة على رقم هاتفك المحمول المسجل. نشكرك على اختيار Unified Reach Fibre.",
+      "audio": "prerecorded_audios/arabic/service_coverage.wav",
+      "name": "general_inquiry",
+      "action": "send_sms",
+      "message": "Good news! Unified Reach Fibre may be available in your area. Check coverage now at https://unifyxcess.ai and get connected to fast, reliable internet today!",
+      "next": "thank_you"
+    },
+    "site_visit_follow_up": {
+      "prompt": "يرجى الانتظار ريثما أُوصلك بالممثل المتاح. قد تُسجَّل هذه المكالمة لخدمتك بشكل أفضل.",
+      "audio": "prerecorded_audios/arabic/site_visit_follow_up.wav",
+      "name": "site_follow_up",
+      "action": "transfer_agent"
+    },
+    "confirm_agent_transfer":{
+      "prompt":"هل تريد أن أوصلك بأحد الوكلاء؟ يرجى قول نعم أو لا.",
+      "type": "choice",
+      "choices": {
+          "نعم": "connect_agent",
+          "لا": "thank_you"
+      }
+    },
+    "connect_agent": {
+      "prompt": "سأوصلك الآن بأحد الوكلاء. يرجى الانتظار قليلاً.",
+      "audio": "prerecorded_audios/arabic/connect_agent.wav",
+      "action": "transfer_agent"
+    },
+    "thank_you": {
+      "prompt": "شكرًا لاختيارك خدماتنا! هل تحتاج إلى مساعدة إضافية؟ قل 'نعم' أو 'لا'.",
+      "audio": "prerecorded_audios/arabic/thank_you.wav",
+      "type": "choice",
+      "choices": {
+        "نعم": "repeatmenu",
+        "لا": "thank_you_end"
+      }
+    },
+    "choose_account": {
+      "prompt": "For billing questions, please say your registered mobile number.",
+      "type": "input",
+      "name": "billing",
+      "action": "choose_account",
+      "next": "thank_you",
+      "next_account": "retry_choose_account"
+    },
+    "retry_choose_account": {
+      "prompt": "Sorry, I didn't catch that. Please say the last four digits again.",
+      "type": "action",
+      "action": "choose_account",
+      "next_account": "retry_choose_account"
+    },
+    "last_retry": {
+      "prompt": "لم أتمكن من فهم رقم الحساب، لذلك سأقوم بتحويلك إلى الوكيل.",
+      "action": "transfer_agent"
+    },
+    "thank_you_end": {
+      "prompt": "شكرًا لاختيارك خدماتنا. نحن نقدر وجودك معنا ونتمنى لك يومًا سعيدًا!",
+      "audio": "prerecorded_audios/arabic/thank_you_end.wav",
+      "end": true
+    }
+  }
+}

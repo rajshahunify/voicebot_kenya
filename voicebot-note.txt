@@ -1,0 +1,28 @@
+bot_edge_tts_final_v1/
+
+agent.py            
+
+    pre recoded audio file with edge tts 
+    silence detection integrated
+    call transfer integrated india, kenya.
+
+
+agent_facebook.py      
+    pre recoded audio file without tts (used edge voice tts)
+    silence detection integrated
+    call transfer integrated india, kenya.
+
+agent_edge.py            
+    dynamic tts integrated , used edge tts 
+    integrated microservices tts (port 1908)
+    silence detection integrated
+    call transfer integrated india, kenya.
+
+json_api.py              
+    full ivr logic 
+    json file 
+    billing api integrated
+    sms api integrated
+    json_api working port : 8888
+
+

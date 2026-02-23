@@ -1,0 +1,83 @@
+{
+  "start": "language_select",
+  "steps": {
+    "language_select": {
+      "prompt": "Please select your preferred language by saying 'English' , 'Hindi' , 'gujarati', 'Swahili' or 'Arabic'",
+      "name":"sales",
+      "type": "choice",
+      "choices": {
+       "english": "en_flow_start",
+        "hindi": "hi_flow_start",
+        "swahili":"sw_flow_start",
+        "arabic":"ar_flow_start",
+        "gujarati":"gu_flow_start"
+
+        }
+        },
+        "confirm_english":{
+          "prompt":"Your preferred language is english. Say 'yes' or 'no' ",
+          "type":"choice",
+          "choices":{
+            "yes":"en_flow_start",
+            "no":"language_select"
+          }
+        },
+        "confirm_swahili":{
+          "prompt":"Your preferred language is swahili. Say 'yes' or 'no'",
+          "type":"choice",
+          "choices":{
+            "yes":"sw_flow_start",
+            "no":"language_select"
+          }
+        },
+          "confirm_hindi":{
+          "prompt":"Your preferred language is hindi. Say 'yes' or 'no'",
+          "type":"choice",
+          "choices":{
+            "yes":"hi_flow_start",
+            "no":"language_select"
+          }
+        },
+          "confirm_arabic":{
+          "prompt":"Your preferred language is arabic. Say 'yes' or 'no'",
+          "type":"choice",
+          "choices":{
+            "yes":"ar_flow_start",
+            "no":"language_select"
+          }
+        },
+        "confirm_gujarati": {
+          "prompt": "Your preferred language is Gujarati. Say 'yes' or 'no'",
+          "type": "choice",
+          "choices": {
+            "yes": "gu_flow_start",
+            "no": "language_select"
+          }
+        },
+        "en_flow_start":{
+            "prompt":"Loading english file",
+            "next":null
+        },
+        "hi_flow_start":{
+            "prompt":"loading hindi file",
+            "next":null
+        },
+        "sw_flow_start":{
+            "prompt":"loading swahili file",
+            "next":null
+        },
+          "ar_flow_start":{
+            "prompt":"loading arabic file",
+            "next":null
+        },
+        "gu_flow_start": {
+          "prompt": "Loading Gujarati file",
+          "next": null
+        },
+        "connect_agent":{
+          "prompt":"connecting to agent",
+          "action":"transfer_agent",
+          "end":true
+        }
+    }
+}
